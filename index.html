@@ -1,0 +1,110 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Disha ❤️</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #F31338, #B71F5E);
+        font-family: 'Segoe UI', sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        overflow: hidden;
+    }.screen {
+    display: none;
+    text-align: center;
+    animation: fadeIn 1s ease;
+}
+
+.active {
+    display: block;
+}
+
+h1 {
+    font-size: 2.3em;
+    margin-bottom: 15px;
+}
+
+p {
+    font-size: 1.2em;
+    margin-bottom: 20px;
+}
+
+button {
+    background: white;
+    color: #ff4f7a;
+    border: none;
+    padding: 12px 24px;
+    font-size: 1em;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    background: #ffe3ec;
+}
+
+.hearts span {
+    position: absolute;
+    color: rgba(255,255,255,0.6);
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes floatUp {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-10vh); }
+}
+
+</style>
+</head>
+<body><div class="hearts"></div><div id="screen1" class="screen active">
+    <h1>Heyy Disha 💖</h1>
+    <p>Someone made something special for you...</p>
+    <button onclick="nextScreen(2)">Open</button>
+</div><div id="screen2" class="screen">
+    <h1>Quick Question 🤔</h1>
+    <p>Are you smiling right now?</p>
+    <button onclick="nextScreen(3)">Yes</button>
+    <button onclick="nextScreen(3)">Maybe</button>
+</div><div id="screen3" class="screen">
+    <h1>Good 😌</h1>
+    <p>Because you deserve way more than a smile.</p>
+    <button onclick="nextScreen(4)">Continue</button>
+</div><div id="screen4" class="screen">
+    <h1>Little Reminder ✨</h1>
+    <p>You are appreciated.</p>
+    <p>You are important.</p>
+    <p>You are loved.</p>
+    <button onclick="nextScreen(5)">One More</button>
+</div><div id="screen5" class="screen">
+    <h1>Will you be my Valentine? ❤️</h1>
+    <p>From someone who cares about you.</p>
+</div><script>
+function nextScreen(num) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('screen' + num).classList.add('active');
+}
+
+// Floating hearts generator
+const heartsContainer = document.querySelector('.hearts');
+for (let i = 0; i < 25; i++) {
+    const heart = document.createElement('span');
+    heart.innerHTML = '🩷';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+    heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+    heartsContainer.appendChild(heart);
+}
+</script></body>
+</html>
